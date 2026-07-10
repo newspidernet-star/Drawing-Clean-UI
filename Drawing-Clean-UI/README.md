@@ -5,7 +5,7 @@
 ## 功能特点
 
 - **AI 图纸解析** — 接入通义千问视觉大模型，内置 G101 平法规则 Prompt
-- **拖拽上传** — 前端自动压缩图片，快速处理
+- **拖拽上传** — 前端拖拽上传图片
 - **可编辑表格** — 双击单元格即可修改 AI 提取的数据
 - **一键导出** — 复制 JSON 或导出 CSV（含 BOM 头，Excel 可直接打开不乱码）
 - **历史记录** — 基于 localStorage，刷新页面数据不丢失
@@ -16,7 +16,8 @@
 本机运行需要：
 
 1. **Node.js 18+** — [下载安装](https://nodejs.org/)
-2. **阿里云 DashScope API Key** — [免费申请](https://dashscope.console.aliyun.com/)（新用户有免费额度）
+2. **阿里云百炼 API Key** — [申请地址](https://platform.qianwenai.com/) / [控制台](https://bailian.console.aliyun.com/)
+   - 注意：新用户有免费额度，用完或开启"只使用免费额度"模式后需关闭该模式或绑定付费信息
 
 ## 快速开始
 
@@ -29,14 +30,12 @@ cd Drawing-Clean-UI
 npm install
 
 # 3. 配置 API 密钥
-# Windows:
-copy .env.example .env.local
-
-# macOS / Linux:
 cp .env.example .env.local
 
-# 然后用记事本打开 .env.local，填入你的密钥：
-# QWEN_API_KEY=sk-xxxxxxxxxxxxxxxx
+# 然后用记事本打开 .env.local，填入你的密钥和 Base URL：
+# QWEN_API_KEY=sk-ws-H.xxx.xxx.xxx
+# QWEN_BASE_URL=https://ws-你的workspaceid.cn-beijing.maas.aliyuncs.com/compatible-mode/v1
+# QWEN_MODEL=qwen3-vl-plus  # 可选，默认 qwen3-vl-plus
 
 # 4. 启动开发服务器
 npm run dev
@@ -66,7 +65,7 @@ API 密钥只存在于服务端的 `.env.local`，不会暴露给浏览器。
 | 框架 | Next.js 16 (App Router) |
 | 前端 | React 19, Tailwind CSS 4 |
 | 组件 | shadcn/ui, Lucide |
-| AI | 通义千问 VL (DashScope) |
+| AI | 通义千问 VL (阿里云百炼) |
 | 语言 | TypeScript |
 
 ## 项目结构
@@ -95,11 +94,21 @@ src/
 
 **Q: 我没有阿里云 API Key，能用吗？**
 
-不能直接使用 AI 解析功能，但可以看到完整的前端界面和数据表格交互。免费申请地址：https://dashscope.console.aliyun.com/
+不能直接使用 AI 解析功能，但可以看到完整的前端界面和数据表格交互。申请地址：https://platform.qianwenai.com/
 
 **Q: 上传后报错怎么办？**
 
-检查 `.env.local` 中的 `QWEN_API_KEY` 是否正确填写，密钥前不要有空格。
+检查 `.env.local` 中的配置：
+- `QWEN_API_KEY` 是否填写正确，密钥前不要有空格
+- `QWEN_BASE_URL` 是否与控制台显示的 OpenAI 兼容地址一致
+- 百炼控制台是否关闭了"只使用免费额度"模式
+
+**Q: 报错 "The free quota has been exhausted" 怎么办？**
+
+去阿里云百炼控制台关闭"只使用免费额度"模式，或绑定付费信息。也可以在 `.env.local` 中换其他有额度的模型：
+```env
+QWEN_MODEL=qwen-vl-plus
+```
 
 ## 许可证
 
